@@ -1,0 +1,635 @@
+/* ==== Базовые настройки ==== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --beige-primary: #D4C8BC;
+  --beige-medium: #B8A99A;
+  --beige-dark: #9C8C7D;
+  --beige-light: #EAE4DD;
+  --beige-very-light: #F8F5F2;
+  --beige-accent: #C7B8A7;
+  --beige-warm: #D9CBB8;
+  --beige-cool: #D1C6B5;
+  --text-dark: #5A4C3F;
+  --text-medium: #7A6C5F;
+  --text-light: #9C8E81;
+  --background: #FDFBF9;
+  --white: #FFFFFF;
+  --shadow: rgba(180, 165, 150, 0.15);
+  --shadow-hover: rgba(180, 165, 150, 0.25);
+}
+
+html, body {
+  font-family: 'Source Sans Pro', sans-serif;
+  color: var(--text-medium);
+  background: var(--background);
+  scroll-behavior: smooth;
+  line-height: 1.7;
+  font-size: 18px; /* Исходный размер */
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Playfair Display', serif;
+  color: var(--text-dark);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* ==== Контейнер ==== */
+.container {
+  width: 90%;
+  max-width: 1200px; /* Исходный размер */
+  margin: 0 auto;
+}
+
+/* ==== Шапка ==== */
+.header {
+  background: var(--white);
+  box-shadow: 0 4px 20px var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--beige-light);
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 0; /* Исходный размер */
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px; /* Исходный размер */
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--text-dark);
+}
+
+.nav a {
+  text-decoration: none;
+  color: var(--text-medium);
+  margin-left: 25px; /* Исходный размер */
+  font-weight: 500;
+  transition: all 0.3s ease;
+  position: relative;
+  font-size: 18px; /* Исходный размер */
+}
+
+.nav a:hover,
+.nav a.active {
+  color: var(--beige-dark);
+}
+
+.nav a.active::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 100%;
+  height: 2px; /* Исходный размер */
+  background: var(--beige-medium);
+  border-radius: 2px;
+}
+
+/* ==== Hero секція ==== */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 40px; /* Исходный размер */
+  padding: 80px 0; /* Исходный размер */
+  animation: fadeIn 1.2s ease;
+}
+
+.hero-text {
+  flex: 1 1 480px; /* Исходный размер */
+}
+
+.hero-text h2 {
+  font-size: 42px; /* Исходный размер */
+  font-weight: 700;
+  margin-bottom: 15px; /* Исходный размер */
+  color: var(--text-dark);
+}
+
+.hero-text p {
+  font-size: 18px; /* Исходный размер */
+  line-height: 1.6;
+  margin-bottom: 8px; /* Исходный размер */
+  color: var(--text-medium);
+}
+
+.hero-text blockquote {
+  margin-top: 20px; /* Исходный размер */
+  font-style: italic;
+  color: var(--beige-dark);
+  border-left: 4px solid var(--beige-warm); /* Исходный размер */
+  padding-left: 15px; /* Исходный размер */
+  font-size: 18px; /* Исходный размер */
+  line-height: 1.6;
+}
+
+.hero-photo {
+  flex: 1 1 360px; /* Исходный размер */
+  text-align: center;
+}
+
+.hero-photo img {
+  width: 100%;
+  max-width: 380px; /* Исходный размер */
+  border-radius: 20px;
+  box-shadow: 0 8px 30px var(--shadow);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  border: 1px solid var(--beige-light);
+}
+
+.hero-photo img:hover {
+  transform: scale(1.03);
+  box-shadow: 0 20px 50px var(--shadow-hover);
+}
+
+/* ==== Кнопка ==== */
+.btn {
+  display: inline-block;
+  margin-top: 20px; /* Исходный размер */
+  background: var(--beige-medium);
+  color: var(--text-dark);
+  padding: 12px 28px; /* Исходный размер */
+  border-radius: 30px; /* Исходный размер */
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px var(--shadow);
+  font-size: 18px; /* Исходный размер */
+  border: none;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: var(--beige-dark);
+  color: var(--white);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px var(--shadow-hover);
+}
+
+/* ==== Карточки ==== */
+.education {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Исходный размер */
+  gap: 30px; /* Исходный размер */
+  padding: 60px 0; /* Исходный размер */
+}
+
+.card {
+  background: var(--white);
+  padding: 30px; /* Исходный размер */
+  border-radius: 20px;
+  box-shadow: 0 5px 20px var(--shadow);
+  transition: all 0.3s ease;
+  animation: fadeUp 1.2s ease;
+  text-align: center;
+  border: 1px solid var(--beige-light);
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 24px var(--shadow-hover);
+  background: var(--beige-very-light);
+}
+
+.card .icon {
+  font-size: 36px; /* Исходный размер */
+  margin-bottom: 10px; /* Исходный размер */
+}
+
+.card h3 {
+  margin-bottom: 8px; /* Исходный размер */
+  font-size: 20px; /* Исходный размер */
+  color: var(--beige-dark);
+}
+
+.card p {
+  font-size: 18px; /* Исходный размер */
+  line-height: 1.6;
+  color: var(--text-medium);
+}
+
+/* ==== Сертифікати ==== */
+.certificates {
+  padding: 60px 0; /* Исходный размер */
+  text-align: center;
+}
+
+.certificates h2 {
+  margin-bottom: 30px; /* Исходный размер */
+  color: var(--text-dark);
+  font-size: 36px; /* Исходный размер */
+}
+
+/* Горизонтальный скролл сертификатов */
+.cert-scroll-container {
+  width: 100%;
+  overflow-x: auto;
+  padding: 20px 0; /* Исходный размер */
+  margin: 30px 0; /* Исходный размер */
+}
+
+.cert-scroll {
+  display: flex;
+  gap: 15px; /* Исходный размер */
+  padding: 10px; /* Исходный размер */
+  min-width: max-content;
+}
+
+.cert-scroll img {
+  width: 280px; /* Исходный размер */
+  height: 200px; /* Исходный размер */
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px var(--shadow);
+  transition: all 0.3s ease;
+  border: 1px solid var(--beige-light);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.cert-scroll img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 25px var(--shadow-hover);
+}
+
+/* Стилизация скроллбара */
+.cert-scroll-container::-webkit-scrollbar {
+  height: 8px; /* Исходный размер */
+}
+
+.cert-scroll-container::-webkit-scrollbar-track {
+  background: var(--beige-very-light);
+  border-radius: 10px;
+}
+
+.cert-scroll-container::-webkit-scrollbar-thumb {
+  background: var(--beige-medium);
+  border-radius: 10px;
+}
+
+.cert-scroll-container::-webkit-scrollbar-thumb:hover {
+  background: var(--beige-dark);
+}
+
+/* Для Firefox */
+.cert-scroll-container {
+  scrollbar-width: thin;
+  scrollbar-color: var(--beige-medium) var(--beige-very-light);
+}
+
+/* ==== Модальное окно для сертификатов ==== */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+  animation: fadeIn 0.3s ease;
+}
+
+.modal-overlay.active {
+  display: flex;
+}
+
+.modal-content {
+  position: relative;
+  max-width: 90%;
+  max-height: 90%;
+  background: var(--white);
+  border-radius: 12px;
+  padding: 20px; /* Исходный размер */
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  animation: scaleIn 0.3s ease;
+}
+
+.modal-content img {
+  max-width: 100%;
+  max-height: 80vh;
+  border-radius: 8px;
+  display: block;
+}
+
+.modal-close {
+  position: absolute;
+  top: -15px;
+  right: -15px;
+  width: 40px; /* Исходный размер */
+  height: 40px; /* Исходный размер */
+  background: var(--beige-medium);
+  color: var(--text-dark);
+  border: none;
+  border-radius: 50%;
+  font-size: 20px; /* Исходный размер */
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+}
+
+.modal-close:hover {
+  background: var(--beige-dark);
+  color: var(--white);
+  transform: scale(1.1);
+}
+
+/* ==== Якості ==== */
+.qualities {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Исходный размер */
+  gap: 25px; /* Исходный размер */
+  padding: 60px 0; /* Исходный размер */
+}
+
+.quality {
+  background: var(--white);
+  padding: 25px; /* Исходный размер */
+  border-radius: 16px;
+  box-shadow: 0 3px 12px var(--shadow);
+  transition: all 0.3s ease;
+  border: 1px solid var(--beige-light);
+}
+
+.quality:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 18px var(--shadow-hover);
+  background: var(--beige-very-light);
+}
+
+.quality h3 {
+  color: var(--beige-dark);
+  margin-bottom: 10px; /* Исходный размер */
+  font-size: 20px; /* Исходный размер */
+}
+
+.quality p {
+  font-size: 18px; /* Исходный размер */
+  line-height: 1.7;
+  color: var(--text-medium);
+}
+
+/* ==== Банер з контактами ==== */
+.contact-banner {
+  background: linear-gradient(135deg, var(--beige-medium), var(--beige-accent));
+  color: var(--text-dark);
+  text-align: center;
+  padding: 70px 20px; /* Исходный размер */
+  border-radius: 0;
+  margin-top: 60px; /* Исходный размер */
+}
+
+.contact-banner h2 {
+  font-size: 32px; /* Исходный размер */
+  margin-bottom: 10px; /* Исходный размер */
+  color: var(--text-dark);
+}
+
+.contact-banner p {
+  font-size: 18px; /* Исходный размер */
+  margin-bottom: 25px; /* Исходный размер */
+  color: var(--text-dark);
+}
+
+.contact-links a {
+  display: inline-block;
+  background: var(--white);
+  color: var(--beige-dark);
+  margin: 8px; /* Исходный размер */
+  padding: 10px 20px; /* Исходный размер */
+  border-radius: 30px; /* Исходный размер */
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  font-size: 18px; /* Исходный размер */
+  border: 1px solid var(--beige-light);
+}
+
+.contact-links a:hover {
+  background: var(--beige-very-light);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px var(--shadow-hover);
+  color: var(--text-dark);
+}
+
+/* ==== Галерея ==== */
+.gallery {
+  padding: 60px 0; /* Исходный размер */
+}
+
+.gallery h2 {
+  text-align: center;
+  margin-bottom: 25px; /* Исходный размер */
+  color: var(--text-dark);
+  font-size: 36px; /* Исходный размер */
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); /* Исходный размер */
+  gap: 15px; /* Исходный размер */
+}
+
+.gallery-grid img {
+  width: 100%;
+  border-radius: 14px;
+  box-shadow: 0 6px 20px var(--shadow);
+  transition: all 0.3s ease;
+  border: 1px solid var(--beige-light);
+}
+
+.gallery-grid img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 25px var(--shadow-hover);
+}
+
+/* ==== Footer ==== */
+.footer {
+  background: var(--beige-dark);
+  color: var(--beige-very-light);
+  text-align: center;
+  padding: 40px 0; /* Исходный размер */
+  margin-top: 60px; /* Исходный размер */
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px; /* Исходный размер */
+}
+
+.footer a {
+  color: var(--beige-very-light);
+  text-decoration: none;
+  transition: color 0.3s ease;
+  font-size: 18px; /* Исходный размер */
+}
+
+.footer a:hover {
+  color: var(--white);
+}
+
+.mail {
+  color: var(--beige-warm) !important;
+  font-weight: 600;
+}
+
+/* ==== Стили для страницы тренингов ==== */
+.tests .gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); /* Исходный размер */
+  gap: 30px; /* Исходный размер */
+  margin-top: 40px; /* Исходный размер */
+}
+
+.tests .card {
+  text-align: left;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.tests .card img {
+  width: 100%;
+  border-radius: 12px;
+  margin-bottom: 20px; /* Исходный размер */
+  border: 1px solid var(--beige-light);
+}
+
+.tests .card h3 {
+  margin-bottom: 12px; /* Исходный размер */
+  font-size: 22px; /* Исходный размер */
+  color: var(--beige-dark);
+}
+
+.tests .card p {
+  flex-grow: 1;
+  margin-bottom: 20px; /* Исходный размер */
+  font-size: 18px; /* Исходный размер */
+  line-height: 1.6;
+  color: var(--text-medium);
+}
+
+/* ==== Анімації ==== */
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(30px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+@keyframes fadeUp {
+  from {opacity: 0; transform: translateY(50px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+@keyframes scaleIn {
+  from {opacity: 0; transform: scale(0.8);}
+  to {opacity: 1; transform: scale(1);}
+}
+
+/* ==== Адаптивність ==== */
+@media (max-width: 768px) {
+  html, body {
+    font-size: 16px; /* Исходный размер */
+  }
+  
+  .hero-text h2 {
+    font-size: 34px; /* Исходный размер */
+  }
+  
+  .hero-photo img {
+    max-width: 300px; /* Исходный размер */
+  }
+  
+  .nav a {
+    margin-left: 15px;
+    font-size: 16px; /* Исходный размер */
+  }
+  
+  .footer-inner {
+    flex-direction: column;
+    gap: 15px; /* Исходный размер */
+  }
+  
+  .header-inner {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .hero {
+    padding: 60px 0; /* Исходный размер */
+    text-align: center;
+  }
+  
+  .education, .qualities, .tests .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .gallery-grid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* Исходный размер */
+  }
+  
+  .cert-scroll img {
+    width: 240px; /* Исходный размер */
+    height: 170px; /* Исходный размер */
+  }
+  
+  .modal-content {
+    max-width: 95%;
+    padding: 15px;
+  }
+  
+  .modal-close {
+    top: -10px;
+    right: -10px;
+    width: 35px;
+    height: 35px;
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-text h2 {
+    font-size: 32px; /* Исходный размер */
+  }
+  
+  .hero-text p, .hero-text blockquote {
+    font-size: 18px; /* Исходный размер */
+  }
+  
+  .card, .quality {
+    padding: 25px; /* Исходный размер */
+  }
+  
+  .contact-banner {
+    padding: 60px 20px; /* Исходный размер */
+  }
+  
+  .contact-banner h2 {
+    font-size: 30px; /* Исходный размер */
+  }
+  
+  .cert-scroll img {
+    width: 200px; /* Исходный размер */
+    height: 150px; /* Исходный размер */
+  }
+}
